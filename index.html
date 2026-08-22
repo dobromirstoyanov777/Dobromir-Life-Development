@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Career & Development Dashboard</title>
+
+    <!-- Inter Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- Prevent white flash -->
+    <style>
+        html,
+        body {
+            background-color: #080808;
+        }
+    </style>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+    <!-- =========================
+         WELCOME SCREEN
+         ========================= -->
+
+    <div class="welcome-screen">
+
+        <div class="welcome-card">
+
+            <h1>Welcome</h1>
+
+            <p>To your past, present, and future.</p>
+
+            <div class="name-fields">
+
+                <div class="name-field">
+
+                    <label for="welcome-firstname">
+                        First Name
+                    </label>
+
+                    <input
+                        type="text"
+                        id="welcome-firstname"
+                        placeholder="Enter your first name"
+                    >
+
+                </div>
+
+
+                <div class="name-field">
+
+                    <label for="welcome-lastname">
+                        Last Name
+                    </label>
+
+                    <input
+                        type="text"
+                        id="welcome-lastname"
+                        placeholder="Enter your last name"
+                    >
+
+                </div>
+
+            </div>
+
+
+            <button id="continue-button">
+                Continue
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================
+         MAIN APPLICATION
+         ========================= -->
+
+    <div class="app">
+
+
+        <!-- =========================
+             SIDEBAR
+             ========================= -->
+
+        <aside class="sidebar">
+
+            <h1>Career Dashboard</h1>
+
+            <nav>
+
+                <button data-view="dashboard">
+                    Dashboard
+                </button>
+
+                <button data-view="profile">
+                    Profile
+                </button>
+
+                <button data-view="education">
+                    Education
+                </button>
+
+                <button data-view="certificates">
+                    Certificates
+                </button>
+
+                <button data-view="skills">
+                    Skills
+                </button>
+
+                <button data-view="projects">
+                    Projects
+                </button>
+
+                <button data-view="experience">
+                    Experience
+                </button>
+
+                <button data-view="learning">
+                    Learning
+                </button>
+
+            </nav>
+
+        </aside>
+
+
+        <!-- =========================
+             MAIN CONTENT
+             ========================= -->
+
+        <main class="main-content">
+
+
+            <!-- =========================
+                 DASHBOARD
+                 ========================= -->
+
+            <section class="dashboard-view">
+
+                <header class="topbar">
+
+                    <div>
+
+                        <h2>Dashboard</h2>
+
+                        <p>
+                            Track your career development and progress
+                        </p>
+
+                    </div>
+
+                </header>
+
+
+                <!-- Statistics -->
+
+                <section class="statistics">
+
+
+                    <div class="stat-card">
+
+                        <h3>Skills</h3>
+
+                        <p id="skills-count">
+                            0
+                        </p>
+
+                    </div>
+
+
+                    <div class="stat-card">
+
+                        <h3>Certificates</h3>
+
+                        <p id="certificates-count">
+                            0
+                        </p>
+
+                    </div>
+
+
+                    <div class="stat-card">
+
+                        <h3>Projects</h3>
+
+                        <p id="projects-count">
+                            0
+                        </p>
+
+                    </div>
+
+
+                    <div class="stat-card">
+
+                        <h3>Experience</h3>
+
+                        <p id="experience-count">
+                            0
+                        </p>
+
+                    </div>
+
+                </section>
+
+
+                <!-- Dashboard Cards -->
+
+                <section class="dashboard-grid">
+
+
+                    <!-- Education -->
+
+                    <div class="dashboard-card">
+
+                        <div class="card-header">
+
+                            <h2>Education</h2>
+
+                            <button class="add-button">
+                                + Add
+                            </button>
+
+                        </div>
+
+                        <div id="education-list">
+
+                            <p class="empty-message">
+                                No education records found.
+                                Click "+ Add" to add your education details.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Certificates -->
+
+                    <div class="dashboard-card">
+
+                        <div class="card-header">
+
+                            <h2>Certificates</h2>
+
+                            <button class="add-button">
+                                + Add
+                            </button>
+
+                        </div>
+
+                        <div id="certificates-list">
+
+                            <p class="empty-message">
+                                No certificates found.
+                                Click "+ Add" to add your certificates.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Skills -->
+
+                    <div class="dashboard-card">
+
+                        <div class="card-header">
+
+                            <h2>Skills</h2>
+
+                            <button class="add-button">
+                                + Add
+                            </button>
+
+                        </div>
+
+                        <div id="skills-list">
+
+                            <p class="empty-message">
+                                No skills found.
+                                Click "+ Add" to add your skills.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Projects -->
+
+                    <div class="dashboard-card">
+
+                        <div class="card-header">
+
+                            <h2>Projects</h2>
+
+                            <button class="add-button">
+                                + Add
+                            </button>
+
+                        </div>
+
+                        <div id="projects-list">
+
+                            <p class="empty-message">
+                                No projects found.
+                                Click "+ Add" to add your projects.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+            </section>
+
+
+            <!-- =========================
+                 PROFILE
+                 ========================= -->
+
+            <section class="profile-view">
+
+                <div class="profile-card">
+
+
+                    <!-- Profile Header -->
+
+                    <div class="profile-info">
+
+                        <h1>
+                            Your Profile
+                        </h1>
+
+                        <p>
+                            Your personal and professional information.
+                        </p>
+
+                    </div>
+
+
+                    <!-- Personal Information -->
+
+                    <div class="profile-section">
+
+                        <h2>
+                            Personal Information
+                        </h2>
+
+
+                        <div class="profile-name">
+
+                            <h3 id="profile-firstname">
+                                First Name
+                            </h3>
+
+                            <h3 id="profile-lastname">
+                                Last Name
+                            </h3>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Career -->
+
+                    <div class="profile-section">
+
+                        <h2>
+                            Career
+                        </h2>
+
+
+                        <div class="profile-field">
+
+                            <label for="current-position">
+                                Current Position
+                            </label>
+
+                            <input
+                                type="text"
+                                id="current-position"
+                                placeholder="Enter your current position"
+                            >
+
+                        </div>
+
+
+                        <div class="profile-field">
+
+                            <label for="current-company">
+                                Current Company
+                            </label>
+
+                            <input
+                                type="text"
+                                id="current-company"
+                                placeholder="Enter your current company"
+                            >
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Career Goals -->
+
+                    <div class="profile-section">
+
+                        <h2>
+                            Career Goals
+                        </h2>
+
+
+                        <div class="profile-field">
+
+                            <label for="career-goal">
+                                Career Goal
+                            </label>
+
+                            <input
+                                type="text"
+                                id="career-goal"
+                                placeholder="What do you want to achieve?"
+                            >
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <!-- JavaScript -->
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
