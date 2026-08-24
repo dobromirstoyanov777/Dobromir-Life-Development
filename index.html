@@ -1,464 +1,185 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Career & Development Dashboard</title>
-
-    <!-- Inter Font -->
+    <meta name="theme-color" content="#070b14">
+    <title>Career OS — Development Dashboard</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-    <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
-        rel="stylesheet"
-    >
-
-    <!-- Prevent white flash -->
-    <style>
-        html,
-        body {
-            background-color: #080808;
-        }
-    </style>
-
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
-
 </head>
-
 <body>
+    <div class="page-glow glow-one"></div>
+    <div class="page-glow glow-two"></div>
 
-    <!-- =========================
-         WELCOME SCREEN
-         ========================= -->
+    <section class="welcome-screen" id="welcomeScreen" aria-labelledby="welcomeTitle">
+        <div class="welcome-content">
+            <div class="welcome-topline"><span class="status-dot"></span> Your personal growth system</div>
 
-    <div class="welcome-screen">
-
-        <div class="welcome-card">
-
-            <h1>Welcome</h1>
-
-            <p>To your past, present, and future.</p>
-
-            <div class="name-fields">
-
-                <div class="name-field">
-
-                    <label for="welcome-firstname">
-                        First Name
-                    </label>
-
-                    <input
-                        type="text"
-                        id="welcome-firstname"
-                        placeholder="Enter your first name"
-                    >
-
-                </div>
-
-
-                <div class="name-field">
-
-                    <label for="welcome-lastname">
-                        Last Name
-                    </label>
-
-                    <input
-                        type="text"
-                        id="welcome-lastname"
-                        placeholder="Enter your last name"
-                    >
-
-                </div>
-
+            <div class="welcome-stats" aria-label="Dashboard highlights">
+                <article class="welcome-stat tracking-stat">
+                    <span class="eyebrow">Future in motion</span>
+                    <strong class="stat-number" id="trackingNumber">0</strong>
+                    <span class="stat-label">days of focused growth ahead</span>
+                </article>
+                <article class="welcome-stat features-stat">
+                    <span class="eyebrow">Built to evolve</span>
+                    <h2>One place for the work that shapes you.</h2>
+                    <p>Track your skills, proof of work and next move — without losing the bigger picture.</p>
+                </article>
+                <article class="welcome-stat motivation-stat">
+                    <span class="eyebrow">The question</span>
+                    <h2>Are you ready to chase the top?</h2>
+                    <p>Small steps, visible progress, real momentum.</p>
+                </article>
             </div>
 
+            <div class="welcome-card">
+                <p class="card-kicker">WELCOME TO CAREER OS</p>
+                <h1 id="welcomeTitle">Build a future that feels <span>inevitable.</span></h1>
+                <p class="welcome-intro">Your potential deserves more than a vague plan. Turn every course, project and brave next step into proof of the person you are becoming.</p>
+                <p class="welcome-subline">The next chapter is not waiting for you — it is waiting for your first move.</p>
 
-            <button id="continue-button">
-                Continue
-            </button>
+                <form id="welcomeForm" novalidate>
+                    <div class="name-fields">
+                        <label class="field-label" for="welcomeFirstName">First name
+                            <input id="welcomeFirstName" name="firstName" type="text" placeholder="Enter your first name" autocomplete="given-name" required>
+                        </label>
+                        <label class="field-label" for="welcomeLastName">Last name
+                            <input id="welcomeLastName" name="lastName" type="text" placeholder="Enter your last name" autocomplete="family-name">
+                        </label>
+                    </div>
+                    <p class="form-message" id="welcomeMessage" aria-live="polite"></p>
+                    <button class="primary-button welcome-button" type="submit">Enter your dashboard <span aria-hidden="true">→</span></button>
+                </form>
+            </div>
 
+            <div class="language-selector" aria-label="Language selector">
+                <button class="language-button active" type="button" data-language="auto" aria-pressed="true">Auto</button>
+                <button class="language-button" type="button" data-language="english" aria-pressed="false">🇺🇸 English</button>
+            </div>
         </div>
+    </section>
 
-    </div>
-
-
-    <!-- =========================
-         MAIN APPLICATION
-         ========================= -->
-
-    <div class="app">
-
-
-        <!-- =========================
-             SIDEBAR
-             ========================= -->
-
+    <div class="app" id="app">
         <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-mark">C</div>
+                <div><strong>Career OS</strong><span>Personal development</span></div>
+            </div>
 
-            <h1>Career Dashboard</h1>
-
-            <nav>
-
-                <button data-view="dashboard">
-                    Dashboard
-                </button>
-
-                <button data-view="profile">
-                    Profile
-                </button>
-
-                <button data-view="education">
-                    Education
-                </button>
-
-                <button data-view="certificates">
-                    Certificates
-                </button>
-
-                <button data-view="skills">
-                    Skills
-                </button>
-
-                <button data-view="projects">
-                    Projects
-                </button>
-
-                <button data-view="experience">
-                    Experience
-                </button>
-
-                <button data-view="learning">
-                    Learning
-                </button>
-
+            <nav class="side-nav" aria-label="Main navigation">
+                <button class="nav-button active" type="button" data-view="dashboard"><span>◈</span> Dashboard</button>
+                <p class="nav-caption">YOUR JOURNEY</p>
+                <button class="nav-button" type="button" data-view="profile"><span>○</span> Profile</button>
+                <button class="nav-button" type="button" data-view="education"><span>▣</span> Education</button>
+                <button class="nav-button" type="button" data-view="certificates"><span>✦</span> Certificates</button>
+                <button class="nav-button" type="button" data-view="skills"><span>⌁</span> Skills</button>
+                <button class="nav-button" type="button" data-view="projects"><span>◇</span> Projects</button>
+                <button class="nav-button" type="button" data-view="experience"><span>↗</span> Experience</button>
+                <button class="nav-button" type="button" data-view="learning"><span>◌</span> Learning</button>
             </nav>
 
+            <div class="sidebar-footer"><span class="status-dot"></span> Your data stays on this device</div>
         </aside>
 
-
-        <!-- =========================
-             MAIN CONTENT
-             ========================= -->
-
         <main class="main-content">
-
-
-            <!-- =========================
-                 DASHBOARD
-                 ========================= -->
-
-            <section class="dashboard-view">
-
-                <header class="topbar">
-
+            <section class="view active" data-page="dashboard">
+                <header class="page-header dashboard-header">
                     <div>
-
-                        <h2>Dashboard</h2>
-
-                        <p>
-                            Track your career development and progress
-                        </p>
-
+                        <p class="eyebrow">YOUR COMMAND CENTER</p>
+                        <h1>Welcome back<span id="greetingName"></span>.</h1>
+                        <p>See the progress you have made — and decide what deserves your energy next.</p>
                     </div>
-
+                    <button class="secondary-button" type="button" data-view-link="profile">Update profile <span aria-hidden="true">→</span></button>
                 </header>
 
-
-                <!-- Statistics -->
-
-                <section class="statistics">
-
-
-                    <div class="stat-card">
-
-                        <h3>Skills</h3>
-
-                        <p id="skills-count">
-                            0
-                        </p>
-
+                <section class="score-panel" aria-label="Overall progress score">
+                    <div class="score-copy">
+                        <p class="eyebrow">OVERALL SCORE</p>
+                        <h2>Progress you can actually see.</h2>
+                        <p>Your score grows as you build a complete picture of your skills, experience and learning. Every record counts.</p>
+                        <div class="score-legend"><span class="legend-dot"></span> Keep adding proof of your growth</div>
                     </div>
-
-
-                    <div class="stat-card">
-
-                        <h3>Certificates</h3>
-
-                        <p id="certificates-count">
-                            0
-                        </p>
-
+                    <div class="score-wrap">
+                        <div class="score-ring" id="scoreRing" style="--score: 0" role="img" aria-label="Overall score: 0 out of 100">
+                            <div class="score-center"><strong id="scoreValue">0</strong><span>/ 100</span></div>
+                        </div>
+                        <p>Overall score</p>
                     </div>
-
-
-                    <div class="stat-card">
-
-                        <h3>Projects</h3>
-
-                        <p id="projects-count">
-                            0
-                        </p>
-
-                    </div>
-
-
-                    <div class="stat-card">
-
-                        <h3>Experience</h3>
-
-                        <p id="experience-count">
-                            0
-                        </p>
-
-                    </div>
-
                 </section>
 
-
-                <!-- Dashboard Cards -->
-
-                <section class="dashboard-grid">
-
-
-                    <!-- Education -->
-
-                    <div class="dashboard-card">
-
-                        <div class="card-header">
-
-                            <h2>Education</h2>
-
-                            <button class="add-button">
-                                + Add
-                            </button>
-
-                        </div>
-
-                        <div id="education-list">
-
-                            <p class="empty-message">
-                                No education records found.
-                                Click "+ Add" to add your education details.
-                            </p>
-
-                        </div>
-
-                    </div>
-
-
-                    <!-- Certificates -->
-
-                    <div class="dashboard-card">
-
-                        <div class="card-header">
-
-                            <h2>Certificates</h2>
-
-                            <button class="add-button">
-                                + Add
-                            </button>
-
-                        </div>
-
-                        <div id="certificates-list">
-
-                            <p class="empty-message">
-                                No certificates found.
-                                Click "+ Add" to add your certificates.
-                            </p>
-
-                        </div>
-
-                    </div>
-
-
-                    <!-- Skills -->
-
-                    <div class="dashboard-card">
-
-                        <div class="card-header">
-
-                            <h2>Skills</h2>
-
-                            <button class="add-button">
-                                + Add
-                            </button>
-
-                        </div>
-
-                        <div id="skills-list">
-
-                            <p class="empty-message">
-                                No skills found.
-                                Click "+ Add" to add your skills.
-                            </p>
-
-                        </div>
-
-                    </div>
-
-
-                    <!-- Projects -->
-
-                    <div class="dashboard-card">
-
-                        <div class="card-header">
-
-                            <h2>Projects</h2>
-
-                            <button class="add-button">
-                                + Add
-                            </button>
-
-                        </div>
-
-                        <div id="projects-list">
-
-                            <p class="empty-message">
-                                No projects found.
-                                Click "+ Add" to add your projects.
-                            </p>
-
-                        </div>
-
-                    </div>
-
+                <section class="statistics" aria-label="Your dashboard statistics">
+                    <article class="stat-card"><span>Education</span><strong id="educationCount">0</strong><small>records added</small></article>
+                    <article class="stat-card"><span>Certificates</span><strong id="certificatesCount">0</strong><small>credentials earned</small></article>
+                    <article class="stat-card"><span>Skills</span><strong id="skillsCount">0</strong><small>skills mapped</small></article>
+                    <article class="stat-card"><span>Projects</span><strong id="projectsCount">0</strong><small>projects documented</small></article>
+                    <article class="stat-card"><span>Experience</span><strong id="experienceCount">0</strong><small>roles recorded</small></article>
+                    <article class="stat-card"><span>Learning</span><strong id="learningCount">0</strong><small>items in progress</small></article>
                 </section>
 
+                <section class="section-heading"><div><p class="eyebrow">YOUR STORY, AT A GLANCE</p><h2>Growth snapshot</h2></div><p>Open a section to add, edit or remove a record.</p></section>
+                <section class="dashboard-grid" id="dashboardOverview"></section>
             </section>
 
-
-            <!-- =========================
-                 PROFILE
-                 ========================= -->
-
-            <section class="profile-view">
-
-                <div class="profile-card">
-
-
-                    <!-- Profile Header -->
-
-                    <div class="profile-info">
-
-                        <h1>
-                            Your Profile
-                        </h1>
-
-                        <p>
-                            Your personal and professional information.
-                        </p>
-
+            <section class="view" data-page="profile">
+                <header class="page-header">
+                    <div><p class="eyebrow">THE FOUNDATION</p><h1>Your profile</h1><p>Give your dashboard the context behind your ambition.</p></div>
+                </header>
+                <form class="content-card profile-card" id="profileForm">
+                    <div class="form-grid two-columns">
+                        <label class="field-label" for="profileName">Your name<input id="profileName" name="name" type="text" placeholder="e.g. Dobromir Ivanov" autocomplete="name"></label>
+                        <label class="field-label" for="profilePosition">Current position<input id="profilePosition" name="position" type="text" placeholder="e.g. Junior Developer"></label>
+                        <label class="field-label" for="profileCompany">Company or school<input id="profileCompany" name="company" type="text" placeholder="e.g. Freelance / University"></label>
+                        <label class="field-label" for="profileGoal">Career goal<input id="profileGoal" name="goal" type="text" placeholder="e.g. Become a full-stack developer"></label>
                     </div>
-
-
-                    <!-- Personal Information -->
-
-                    <div class="profile-section">
-
-                        <h2>
-                            Personal Information
-                        </h2>
-
-
-                        <div class="profile-name">
-
-                            <h3 id="profile-firstname">
-                                First Name
-                            </h3>
-
-                            <h3 id="profile-lastname">
-                                Last Name
-                            </h3>
-
-                        </div>
-
-                    </div>
-
-
-                    <!-- Career -->
-
-                    <div class="profile-section">
-
-                        <h2>
-                            Career
-                        </h2>
-
-
-                        <div class="profile-field">
-
-                            <label for="current-position">
-                                Current Position
-                            </label>
-
-                            <input
-                                type="text"
-                                id="current-position"
-                                placeholder="Enter your current position"
-                            >
-
-                        </div>
-
-
-                        <div class="profile-field">
-
-                            <label for="current-company">
-                                Current Company
-                            </label>
-
-                            <input
-                                type="text"
-                                id="current-company"
-                                placeholder="Enter your current company"
-                            >
-
-                        </div>
-
-                    </div>
-
-
-                    <!-- Career Goals -->
-
-                    <div class="profile-section">
-
-                        <h2>
-                            Career Goals
-                        </h2>
-
-
-                        <div class="profile-field">
-
-                            <label for="career-goal">
-                                Career Goal
-                            </label>
-
-                            <input
-                                type="text"
-                                id="career-goal"
-                                placeholder="What do you want to achieve?"
-                            >
-
-                        </div>
-
-                    </div>
-
-                </div>
-
+                    <div class="form-actions"><span class="save-note" id="profileSaveNote" aria-live="polite"></span><button class="primary-button" type="submit">Save profile</button></div>
+                </form>
             </section>
 
+            <section class="view record-view" data-page="education">
+                <header class="page-header"><div><p class="eyebrow">FORMAL FOUNDATIONS</p><h1>Education</h1><p>Keep your academic path and areas of focus in one place.</p></div><button class="primary-button" type="button" data-add="education">+ Add education</button></header>
+                <div class="record-list" data-list="education"></div>
+            </section>
+            <section class="view record-view" data-page="certificates">
+                <header class="page-header"><div><p class="eyebrow">PROOF OF MASTERY</p><h1>Certificates</h1><p>Collect the credentials that show what you have learned.</p></div><button class="primary-button" type="button" data-add="certificates">+ Add certificate</button></header>
+                <div class="record-list" data-list="certificates"></div>
+            </section>
+            <section class="view record-view" data-page="skills">
+                <header class="page-header"><div><p class="eyebrow">YOUR TOOLKIT</p><h1>Skills</h1><p>Map the practical abilities you can bring to every opportunity.</p></div><button class="primary-button" type="button" data-add="skills">+ Add skill</button></header>
+                <div class="record-list" data-list="skills"></div>
+            </section>
+            <section class="view record-view" data-page="projects">
+                <header class="page-header"><div><p class="eyebrow">WORK THAT SPEAKS</p><h1>Projects</h1><p>Show the things you have built, solved and brought to life.</p></div><button class="primary-button" type="button" data-add="projects">+ Add project</button></header>
+                <div class="record-list" data-list="projects"></div>
+            </section>
+            <section class="view record-view" data-page="experience">
+                <header class="page-header"><div><p class="eyebrow">REAL-WORLD MOMENTUM</p><h1>Experience</h1><p>Document roles, responsibilities and chapters that shaped you.</p></div><button class="primary-button" type="button" data-add="experience">+ Add experience</button></header>
+                <div class="record-list" data-list="experience"></div>
+            </section>
+            <section class="view record-view" data-page="learning">
+                <header class="page-header"><div><p class="eyebrow">NEXT UP</p><h1>Learning</h1><p>Turn the subjects you are exploring into an intentional plan.</p></div><button class="primary-button" type="button" data-add="learning">+ Add learning item</button></header>
+                <div class="record-list" data-list="learning"></div>
+            </section>
         </main>
-
     </div>
 
-
-    <!-- JavaScript -->
+    <div class="modal" id="entryModal" aria-hidden="true">
+        <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+            <button class="modal-close" id="modalClose" type="button" aria-label="Close dialog">×</button>
+            <p class="eyebrow" id="modalEyebrow">NEW RECORD</p>
+            <h2 id="modalTitle">Add record</h2>
+            <p class="modal-description" id="modalDescription">Add the details you want to keep.</p>
+            <form id="entryForm" novalidate>
+                <div class="form-grid" id="modalFields"></div>
+                <p class="form-message" id="modalMessage" aria-live="polite"></p>
+                <div class="form-actions"><button class="text-button" id="modalCancel" type="button">Cancel</button><button class="primary-button" type="submit">Save record</button></div>
+            </form>
+        </div>
+    </div>
 
     <script src="script.js"></script>
-
 </body>
-
 </html>
